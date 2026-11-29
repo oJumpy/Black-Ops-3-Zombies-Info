@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Transparent.gif" width="119" height="1" alt="" /><a href="https://github.com/oJumpy/BOIII-T7-Zombies-AutoTimers"><img src="assets/badge-autotimer.svg" alt="LiveSplit AutoTimer"></a>
   &nbsp;
-  <a href="https://github.com/oJumpy/Bo3-Debugger"><img src="assets/badge-debugger.svg" alt="BO3 Debugger"></a><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Transparent.gif" width="62" height="1" alt="" />
+  <a href="commands.md"><img src="assets/badge-commands.svg" alt="BOIII Commands"></a><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Transparent.gif" width="62" height="1" alt="" />
 </p>
 
 <p align="center">
