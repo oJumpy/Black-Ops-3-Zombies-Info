@@ -1033,27 +1033,16 @@ There’s Workarounds to Not get Darkness on DE, ZnS and Revelations
 #### - What Happens
 When Instakill is active, killing zombies with bullet weapons drops NO powerups unless the zombie hits the player first.
 
-This does **NOT** happen on any other map. On maps like Der Eisendrache, Gorod Krovi, and Origins, Instakill behaves normally.
+#### - Why does it happen?
+An emp grenade gets registred as a tactical grenade but it isn't loaded. When the game can't find it the name defaults to "none". Kills from instakills and nukes returns the damage weapon as "none" and since "none" is now a tactical grenade it doesn't pass [`zombie_can_drop_powerup`](https://github.com/oJumpy/t7-zm_scripts/blob/2a5f3ec374a8a77c5538905615977928a58a807e/zm/_zm_spawner.gsc#L1608).
 
 #### - What Maps Are Affected
-* The Giant
-* Zetsubou No Shima
-* Revelations
-* Shangri-La
+* [The Giant](https://github.com/oJumpy/t7-zm_scripts/blob/2a5f3ec374a8a77c5538905615977928a58a807e/zm/zm_factory.gsc#L362)
+* [Zetsubou No Shima](https://github.com/oJumpy/t7-zm_scripts/blob/2a5f3ec374a8a77c5538905615977928a58a807e/zm/zm_island.gsc#L842)
+* [Revelations](https://github.com/oJumpy/t7-zm_scripts/blob/2a5f3ec374a8a77c5538905615977928a58a807e/zm/zm_genesis.gsc#L612)
+* [Shangri-La](https://github.com/oJumpy/t7-zm_scripts/blob/2a5f3ec374a8a77c5538905615977928a58a807e/zm/zm_temple.gsc#L1199)
 
-#### - What These Maps Have in Common
-All four affected maps have side quests that reward players with "free perk bottles" or "free perk slots":
-* **The Giant**, Teleporter can drop a free perk bottle (random perk, no slot)
-* **ZnS**, Challenges and plants can reward free perk slots (slot only, and perk)
-* **Revelations**, Wall run and challenge rewards can give free perk bottles (random perk, no slot)
-* **Shangri-La**, Monkeys can flip max ammos into free perk bottles (random perk, no slot)
-
-Why this is weird: Gorod Krovi has Challenges, free perk bottles and perk slots, yet Instakill works fine there. Origins has free perk slots (digs) like ZnS, yet Instakill works fine there too.
-
-#### - Why does it happen?
-- **The Giant** idk
-- **ZnS** and **Revelations** registers permanent zombie death callbacks that never get deregistered
-- **Shangri-La** seems to be constantly monitoring for drops, so something happens there?
+This does **NOT** happen on any other map. On maps like Der Eisendrache, Gorod Krovi, and Origins, Instakill behaves normally.
 
 ---
 
