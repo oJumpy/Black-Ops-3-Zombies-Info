@@ -57,6 +57,7 @@
   * [Broken Randomize Function](#broken-randomize-function)
   * [Weighted Weapons](#weighted-weapons)
   * [Shadows of Evil Pods odds](#shadows-of-evil-pods-odds)
+  * [Revelations Zombie Despawns](#revelations-zombie-despawns)
   * [TODO](#todo)
 
 ---
@@ -2323,6 +2324,35 @@ The tables below show the default normalized chances if none are disabled. To re
 | `L3_ar_damage` | `weapon` | `ar_damage` |  | 15 | 10.95% |
 | `L3_shield_recharge` | `shield_recharge` |  |  | 10 | 7.30% |
 | `L3_idgun_part` | `craftable` |  |  | 25 | 18.25% |
+
+---
+
+### Revelations Zombie Despawns
+
+#### - What Happens
+On Revelations, zombies can randomly despawn right after spawning or disappear right in front of you (even while looking at them), getting added back to `level.zombie_total` and delaying spawns.
+
+#### - Why it happens
+After waiting **30 seconds** at the start of rounds when zombies start spawning 1–5 or **20 seconds** on round 6+, [`cleanup_main`](https://github.com/oJumpy/t7-zm_scripts/blob/main/zm/zm_genesis_cleanup_mgr.gsc#L81) runs an island check every **3 seconds** using [`function_37a5b776`](https://github.com/oJumpy/t7-zm_scripts/blob/main/zm/zm_genesis_cleanup_mgr.gsc#L134).
+
+If any alive player is inside one of the 7 island volumes (`start_island`, `apothicon_island`, `temple_island`, `prototype_island`, `asylum_island`, `prison_island`, `arena_island`) and isn't mid-jump-pad (`is_flung`) or outside all islands (such as mid-teleport), any zombie **not** touching that same island is de-spawned **when that 3 seconds check runs**, **before** checking alive time, active zone, distance, or if a player can see it.
+
+This causes despawns in 3 ways:
+
+1. 
+   Every zombie spawns at the master spawner under the map for 1 server frame (`0.05s`) before [`move_zombie_spawn_location`](https://github.com/oJumpy/t7-zm_scripts/blob/main/zm/_zm_utility.gsc#L304) moves it to its window. If the cleanup check runs during that 1 frame, the zombie is still in the master spawner under the map (not in any island) and gets despawned on that check.
+2. 
+   `cleanup_main` adds `n_next_eval = n_next_eval + 3000;`. Because `n_next_eval` freezes between rounds and during the 30s/20s wait at the start of rounds, it falls 30–40~ seconds behind. As soon as that wait ends, instead of checking once every 3s, `cleanup_main` runs multiple checks back to back over 1.5~ seconds to catch up, which can repeatedly catch respawned zombies inside the master spawner.
+3. 
+   **5 spawners and paths around them outside all 7 islands** zombies de-spawn on the cleanup check even if you are looking right at them, until they walk inside the island volume:
+     * `zm_temple_box_zone` (DE box window & path out of it)
+     * `zm_castle_undercroft_zone`
+     * `zm_prototype_apothicon_zone` (2 spawners)
+     * `zm_temple2_zone`
+
+#### - Notes
+* **Going back to lobby instead of `fast_restart` does nothing:** this happens from map volumes and cleanup logic every game. No matter what.
+* There is no practical workaround since almost every playable spot sits inside one of the 7 island.
 
 ---
 
